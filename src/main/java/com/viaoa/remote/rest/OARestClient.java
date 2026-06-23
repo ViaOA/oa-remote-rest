@@ -59,7 +59,7 @@ import com.viaoa.hub.Hub;
 import com.viaoa.json.OAJson;
 import com.viaoa.lang.OAString;
 import com.viaoa.metadata.OAObjectInfo;
-import com.viaoa.net.OAHttpUtil;
+//import com.viaoa.net.OAHttpUtil;
 import com.viaoa.object.OAObject;
 import com.viaoa.remote.rest.annotation.OARestClass;
 import com.viaoa.remote.rest.annotation.OARestMethod;
@@ -888,13 +888,15 @@ public class OARestClient {
 			}
 
 			if (invokeInfo.methodInfo != null && invokeInfo.methodInfo.methodType.toString().startsWith("OA")) {
-				httpUrl += OAHttpUtil.updateSlashes(defaultOARestUrl, true, false);
+//qqqqqqqqqqqqqqqqqqqqqqqq				
+//				httpUrl += OAHttpUtil.updateSlashes(defaultOARestUrl, true, false);
 			}
-			httpUrl += OAHttpUtil.updateSlashes(invokeInfo.urlPath, true, false);
+//			httpUrl += OAHttpUtil.updateSlashes(invokeInfo.urlPath, true, false);
 		} else {
-			httpUrl = OAHttpUtil.updateSlashes(invokeInfo.urlPath, false, false);
+//			httpUrl = OAHttpUtil.updateSlashes(invokeInfo.urlPath, false, false);
 		}
 
+/*qqqqqqqqqqqqqqqqqqqqqqqq				
 		httpUrl = OAString.append(httpUrl, invokeInfo.urlQuery, "?");
 		httpUrl = OAString.convert(httpUrl, "/?", "?");
 
@@ -903,7 +905,8 @@ public class OARestClient {
 		if (httpUrl.toLowerCase().indexOf("https:") == 0) {
 			setupHttpsAccess();
 		}
-
+*/
+httpUrl = "qqqqqqqqqqqqq";		
 		URL url = new URL(httpUrl);
 		HttpURLConnection conn = (HttpURLConnection) url.openConnection();
 		conn.setUseCaches(false);
@@ -1187,6 +1190,7 @@ public class OARestClient {
 
 		ii.urlQuery = urlQuery;
 
+/*qqqqqqqqqqqqqqqqqq		
 		String s = OAHttpUtil.getUrlEncodedNameValues(mapUrlQuery);
 		if (OAString.isNotEmpty(s)) {
 			if (OAString.isNotEmpty(ii.urlQuery)) {
@@ -1198,7 +1202,7 @@ public class OARestClient {
 		}
 
 		ii.formData = OAHttpUtil.getUrlEncodedNameValues(mapFormData);
-
+*/
 		ii.jsonBody = jsonBody;
 
 		callHttpEndPoint(ii);
@@ -1239,8 +1243,9 @@ public class OARestClient {
 		ii.urlPath = defaultOARestUrl;
 
 		final OAGraphInternal og = (OAGraphInternal) OARuntime.graph(clazz);
-		OAObjectInfo oi = og.objectsInternal().callObjectInfoGetOAObjectInfo(clazz);
-		ii.urlPath += OAHttpUtil.updateSlashes(OAString.mfcl(oi.getPluralName()), true, false);
+		OAObjectInfo oi = og.internal().objects().info().getOAObjectInfo(clazz);
+//qqqqqqqqqqqqqqqqqqqqqqqqqqq		
+//		ii.urlPath += OAHttpUtil.updateSlashes(OAString.mfcl(oi.getPluralName()), true, false);
 
 		ii.urlQuery = "";
 
@@ -1311,7 +1316,7 @@ public class OARestClient {
 		ii.urlPath = defaultOARestUrl;
 
 		final OAGraphInternal og = (OAGraphInternal) OARuntime.graph(clazz);
-		OAObjectInfo oi = og.objectsInternal().callObjectInfoGetOAObjectInfo(clazz);
+		OAObjectInfo oi = og.internal().objects().info().getOAObjectInfo(clazz);
 		ii.urlPath += "/" + OAString.mfcl(clazz.getSimpleName());
 
 		ii.urlPath += "/" + OAConv.toString(id);

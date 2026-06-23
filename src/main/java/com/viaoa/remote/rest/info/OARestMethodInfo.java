@@ -32,7 +32,6 @@ import com.viaoa.graph.service.object.OAObjectInfoService;
 import com.viaoa.json.OAJson;
 import com.viaoa.lang.OAString;
 import com.viaoa.metadata.OAObjectInfo;
-import com.viaoa.net.OAHttpUtil;
 import com.viaoa.object.OAObject;
 import com.viaoa.object.OAObjectKey;
 import com.viaoa.reflect.OAReflect;
@@ -1957,7 +1956,7 @@ public class OARestMethodInfo {
 				derivedUrlPath = "/" + OAString.mfcl(this.origReturnClass.getSimpleName());
 				derivedUrlPath += "/<%=$ID%>";
 				final OAGraphInternal og = (OAGraphInternal) OARuntime.graph(this.origReturnClass);
-				OAObjectInfo oi = og.objectsInternal().callObjectInfoGetOAObjectInfo(this.origReturnClass);
+				OAObjectInfo oi = og.internal().objects().info().getOAObjectInfo(this.origReturnClass);
 				int cnt = 0;
 				for (String s : oi.getKeyProperties()) {
 					cnt++;
@@ -2001,7 +2000,7 @@ public class OARestMethodInfo {
 				}
 			} else {
 				final OAGraphInternal og = (OAGraphInternal) OARuntime.graph(this.returnClass);
-				OAObjectInfo oi = og.objectsInternal().callObjectInfoGetOAObjectInfo(this.returnClass);
+				OAObjectInfo oi = og.internal().objects().info().getOAObjectInfo(this.returnClass);
 				derivedUrlPath = "/" + OAString.mfcl(oi.getPluralName());
 			}
 		} else if (methodType == MethodType.OARemote) {
@@ -2228,7 +2227,7 @@ public class OARestMethodInfo {
 				if (pi.paramType == ParamType.MethodReturnClass) {
 					if (args[pos] instanceof Class) {
 						final OAGraphInternal og = (OAGraphInternal) OARuntime.graph((Class) args[pos]);
-						OAObjectInfo oi = og.objectsInternal().callObjectInfoGetOAObjectInfo((Class) args[pos]);
+						OAObjectInfo oi = og.internal().objects().info().getOAObjectInfo((Class) args[pos]);
 						urlPathTemplate.setProperty("PluralClass", OAString.mfcl(oi.getPluralName()));
 					} else {
 						throw new OARestClientException(
@@ -2320,6 +2319,7 @@ public class OARestMethodInfo {
 					urlQuery += "pageSize=" + restMethod.pageSize();
 				}
 			} else if (pi.paramType == OARestParam.ParamType.UrlQueryNameValue) {
+/*qqqqqqqqqqqqqqqqqqqqq				
 				String s = OAHttpUtil.getUrlEncodedNameValues(pi.name, objArg, pi.format);
 				if (OAString.isNotEmpty(s)) {
 					if (urlQuery.length() > 0) {
@@ -2327,7 +2327,9 @@ public class OARestMethodInfo {
 					}
 					urlQuery += s;
 				}
+*/				
 			} else if (pi.paramType == OARestParam.ParamType.ResponseIncludePropertyPaths) {
+/*qqqqqqqqqqqqqqqqqqqq				
 				String s = OAHttpUtil.getUrlEncodedNameValues("pp", objArg, null);
 				if (OAString.isNotEmpty(s)) {
 					if (urlQuery.length() > 0) {
@@ -2335,6 +2337,7 @@ public class OARestMethodInfo {
 					}
 					urlQuery += s;
 				}
+*/				
 			}
 		}
 		return urlQuery;
@@ -2758,6 +2761,7 @@ public class OARestMethodInfo {
 				continue;
 			}
 
+/*qqqqqqqqqqqqqqqqqqq			
 			String s = OAHttpUtil.getUrlEncodedNameValues(pi.name, objArg, pi.format);
 			if (OAString.isNotEmpty(s)) {
 				if (formData.length() > 0) {
@@ -2765,6 +2769,7 @@ public class OARestMethodInfo {
 				}
 				formData += s;
 			}
+*/			
 		}
 		return formData;
 	}

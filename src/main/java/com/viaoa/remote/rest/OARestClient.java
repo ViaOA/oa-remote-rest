@@ -53,7 +53,7 @@ import com.viaoa.converter.OAConv;
 import com.viaoa.datetime.OADate;
 import com.viaoa.datetime.OADateTime;
 import com.viaoa.datetime.OATime;
-import com.viaoa.graph.api.internal.OAGraphInternal;
+import com.viaoa.graph.OAGraph;
 import com.viaoa.graph.service.object.OAObjectInfoService;
 import com.viaoa.hub.Hub;
 import com.viaoa.json.OAJson;
@@ -1242,7 +1242,7 @@ httpUrl = "qqqqqqqqqqqqq";
 		ii.httpMethod = "GET";
 		ii.urlPath = defaultOARestUrl;
 
-		final OAGraphInternal og = (OAGraphInternal) OARuntime.graph(clazz);
+		final OAGraph og = OARuntime.graph(clazz);
 		OAObjectInfo oi = og.internal().objects().info().getOAObjectInfo(clazz);
 //qqqqqqqqqqqqqqqqqqqqqqqqqqq		
 //		ii.urlPath += OAHttpUtil.updateSlashes(OAString.mfcl(oi.getPluralName()), true, false);
@@ -1315,7 +1315,7 @@ httpUrl = "qqqqqqqqqqqqq";
 		ii.httpMethod = "GET";
 		ii.urlPath = defaultOARestUrl;
 
-		final OAGraphInternal og = (OAGraphInternal) OARuntime.graph(clazz);
+		final OAGraph og = OARuntime.graph(clazz);
 		OAObjectInfo oi = og.internal().objects().info().getOAObjectInfo(clazz);
 		ii.urlPath += "/" + OAString.mfcl(clazz.getSimpleName());
 

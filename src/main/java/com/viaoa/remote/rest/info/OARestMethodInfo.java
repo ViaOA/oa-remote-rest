@@ -27,7 +27,7 @@ import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fasterxml.jackson.databind.node.ObjectNode;
 import com.viaoa.converter.OAConv;
-import com.viaoa.graph.api.internal.OAGraphInternal;
+import com.viaoa.graph.OAGraph;
 import com.viaoa.graph.service.object.OAObjectInfoService;
 import com.viaoa.json.OAJson;
 import com.viaoa.lang.OAString;
@@ -1955,7 +1955,7 @@ public class OARestMethodInfo {
 			} else {
 				derivedUrlPath = "/" + OAString.mfcl(this.origReturnClass.getSimpleName());
 				derivedUrlPath += "/<%=$ID%>";
-				final OAGraphInternal og = (OAGraphInternal) OARuntime.graph(this.origReturnClass);
+				final OAGraph og = OARuntime.graph(this.origReturnClass);
 				OAObjectInfo oi = og.internal().objects().info().getOAObjectInfo(this.origReturnClass);
 				int cnt = 0;
 				for (String s : oi.getKeyProperties()) {
@@ -1999,7 +1999,7 @@ public class OARestMethodInfo {
 					alErrors.add(msgPrefix + s);
 				}
 			} else {
-				final OAGraphInternal og = (OAGraphInternal) OARuntime.graph(this.returnClass);
+				final OAGraph og = OARuntime.graph(this.returnClass);
 				OAObjectInfo oi = og.internal().objects().info().getOAObjectInfo(this.returnClass);
 				derivedUrlPath = "/" + OAString.mfcl(oi.getPluralName());
 			}
@@ -2226,7 +2226,7 @@ public class OARestMethodInfo {
 				pos++;
 				if (pi.paramType == ParamType.MethodReturnClass) {
 					if (args[pos] instanceof Class) {
-						final OAGraphInternal og = (OAGraphInternal) OARuntime.graph((Class) args[pos]);
+						final OAGraph og = OARuntime.graph((Class) args[pos]);
 						OAObjectInfo oi = og.internal().objects().info().getOAObjectInfo((Class) args[pos]);
 						urlPathTemplate.setProperty("PluralClass", OAString.mfcl(oi.getPluralName()));
 					} else {

@@ -53,12 +53,12 @@ import com.viaoa.converter.OAConv;
 import com.viaoa.datetime.OADate;
 import com.viaoa.datetime.OADateTime;
 import com.viaoa.datetime.OATime;
-import com.viaoa.graph.OAGraph;
-import com.viaoa.graph.service.object.OAObjectInfoService;
 import com.viaoa.hub.Hub;
 import com.viaoa.json.OAJson;
 import com.viaoa.lang.OAString;
 import com.viaoa.metadata.OAObjectInfo;
+import com.viaoa.oa.OA;
+import com.viaoa.oa.service.object.OAObjectInfoService;
 //import com.viaoa.net.OAHttpUtil;
 import com.viaoa.object.OAObject;
 import com.viaoa.remote.rest.annotation.OARestClass;
@@ -1242,8 +1242,8 @@ httpUrl = "qqqqqqqqqqqqq";
 		ii.httpMethod = "GET";
 		ii.urlPath = defaultOARestUrl;
 
-		final OAGraph og = OARuntime.graph(clazz);
-		OAObjectInfo oi = og.internal().objects().info().getOAObjectInfo(clazz);
+		final OA oa = OARuntime.oa(clazz);
+		OAObjectInfo oi = oa.internal().objects().info().getOAObjectInfo(clazz);
 //qqqqqqqqqqqqqqqqqqqqqqqqqqq		
 //		ii.urlPath += OAHttpUtil.updateSlashes(OAString.mfcl(oi.getPluralName()), true, false);
 
@@ -1315,8 +1315,8 @@ httpUrl = "qqqqqqqqqqqqq";
 		ii.httpMethod = "GET";
 		ii.urlPath = defaultOARestUrl;
 
-		final OAGraph og = OARuntime.graph(clazz);
-		OAObjectInfo oi = og.internal().objects().info().getOAObjectInfo(clazz);
+		final OA oa = OARuntime.oa(clazz);
+		OAObjectInfo oi = oa.internal().objects().info().getOAObjectInfo(clazz);
 		ii.urlPath += "/" + OAString.mfcl(clazz.getSimpleName());
 
 		ii.urlPath += "/" + OAConv.toString(id);
